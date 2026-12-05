@@ -21,7 +21,7 @@ Todo cambio lógico (documentación, SQL, dominio, repositorios, API, pruebas o 
    - Abre un Pull Request hacia `dev`, revisa que el diff corresponda al alcance y haz merge.
 3. **Promover a `qa` (PR #2: `dev` → `qa`):**
    - Abre un Pull Request de `dev` hacia `qa` y haz merge.
-   - En `qa`, verifica el levantamiento de PostgreSQL 16, la aplicación de `sql/schema.sql`, las pruebas (`python -m unittest`), los endpoints HTTP/JSON, `GET /api/health` y las capturas en [docs/evidencias/](docs/evidencias/).
+   - En `qa`, verifica el levantamiento de PostgreSQL 16, la aplicación de `sql/schema.sql`, los endpoints HTTP/JSON, `GET /api/health`, los flujos CRUD y las capturas en [docs/evidencias/](docs/evidencias/).
    - Si aparece algún fallo en `qa`, corrígelo en una rama nueva desde `dev` y repite la promoción `dev` → `qa`.
 4. **Promover a `main` (PR #3: `qa` → `main`):**
    - Una vez validado `qa`, abre un Pull Request de `qa` hacia `main` y haz merge para publicar la entrega estable.
@@ -43,7 +43,7 @@ Trabaja siempre en copias aisladas desde `origin/dev` para mantener limpio el á
 
 ## Issues
 
-- Usa un título específico e indica el módulo o capa afectada (`domain`, `repositories`, `services`, `api`, `sql`, `profesores`, `aprendices`, `cursos`, `inscripciones`, `calificaciones`, `rendimiento`, `tests` o `docs`).
+- Usa un título específico e indica el módulo o capa afectada (`domain`, `repositories`, `services`, `api`, `sql`, `profesores`, `aprendices`, `cursos`, `inscripciones`, `calificaciones`, `rendimiento`, `evidencias` o `docs`).
 - Para un error, describe los pasos para reproducirlo, el código HTTP (`200`, `201`, `400`, `404`, `409`, `500`) o mensaje obtenido y el resultado esperado.
 - Para una mejora, explica la necesidad, el alcance respecto a la fase y el resultado esperado.
 - Usa datos ficticios; nunca expongas credenciales reales ni archivos `.env`.
@@ -53,9 +53,8 @@ Trabaja siempre en copias aisladas desde `origin/dev` para mantener limpio el á
 1. Verifica que estés sobre tu rama de trabajo creada desde `origin/dev` (nunca sobre `main`, `qa` ni directamente sobre `dev`).
 2. Verifica que se use Python 3.12+ sin frameworks automáticos de API REST (biblioteca estándar para HTTP/JSON y `psycopg` para conectar con PostgreSQL 16).
 3. Comprueba que PostgreSQL 16 esté activo (`docker compose ps` o servicio local) y que `sql/schema.sql` aplique tablas, claves y restricciones (`UNIQUE`, `CHECK`, `FOREIGN KEY`) sin errores.
-4. Ejecuta la suite de pruebas (`python -m unittest discover -s tests -v`) y verifica que todas pasen.
-5. Confirma que la API responda en `GET /api/health` y en los endpoints activos con JSON válido y códigos HTTP correctos, guardando las capturas en `docs/evidencias/`.
-6. Revisa `git status` para excluir `.env`, `venv/`, `__pycache__/`, `*.pyc`, `*.db`, `*.sqlite3` y temporales del IDE.
+4. Ejecuta `python main.py` y confirma que la API responda en `GET /api/health` y en los endpoints activos con JSON válido y códigos HTTP correctos, guardando las capturas en `docs/evidencias/`.
+5. Revisa `git status` para excluir `.env`, `venv/`, `__pycache__/`, `*.pyc`, `*.db`, `*.sqlite3` y temporales del IDE.
 
 ## Pull Requests
 

@@ -32,7 +32,7 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 |---|---|---|
 | **Fase 1: Análisis y diseño de BD** | Auditoría de `sistema-gestion-academica`, identificación de entidades (`Persona`, `Profesor`, `Aprendiz`, `Curso`, `Modalidad`, `Inscripcion`, `Calificacion`), MER, modelo relacional, diccionario de datos, normalización (1FN–3FN) y justificación del SGBD. | Documentado |
 | **Fase 2: BD relacional y capa de datos** | Script DDL SQL para PostgreSQL, creación de tablas y restricciones, pruebas CRUD en BD y repositorios persistentes en Python reemplazando `RepositorioMemoria`. | Completado (`sql/`, `src/domain/`, `src/repositories/`, `src/services/`) |
-| **Fase 3: API REST manual y pruebas** | Servidor HTTP/JSON en Python estándar, endpoints REST, códigos HTTP (`200`, `201`, `400`, `404`, `409`, `500`), pruebas automatizadas (`unittest`) y evidencias. | Completado (`src/api/`, `main.py`, `tests/test_api_endpoints.py`) |
+| **Fase 3: API REST manual y evidencias** | Servidor HTTP/JSON en Python estándar, endpoints REST, códigos HTTP (`200`, `201`, `400`, `404`, `409`, `500`) y evidencias en ejecución en `docs/evidencias/`. | Completado (`src/api/`, `main.py`, `docs/evidencias/`) |
 
 ## Tecnologías y restricciones técnicas
 
@@ -41,7 +41,7 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 - **API REST:** Implementación manual con biblioteca estándar de Python (`http.server`, `urllib.parse`, `json`), sin frameworks que automaticen rutas, serialización o CRUD.
 - **Control de versiones:** Git y GitHub con flujo por ramas (`dev`, `qa`, `main`) y desarrollo individual por `@Santiagopro23YT`.
 
-## Ejecución de PostgreSQL 16 y pruebas de base de datos
+## Ejecución local de PostgreSQL 16 y la API REST
 
 1. Crea y activa el entorno virtual en la raíz del proyecto e instala dependencias (`psycopg[binary]` y `python-dotenv`, sin frameworks web):
    ```powershell
@@ -57,14 +57,11 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
    ```powershell
    docker compose up -d --wait
    ```
-4. Ejecuta todas las pruebas (`unittest`) cubriendo esquema PostgreSQL, dominio POO/SOLID, persistencia y endpoints HTTP:
-   ```powershell
-   python -m unittest discover -s tests -v
-   ```
-5. Inicia el servidor REST manual en Python (`http://127.0.0.1:8000`):
+4. Inicia el servidor REST manual en Python (`http://127.0.0.1:8000`):
    ```powershell
    python main.py
    ```
+5. Verifica la API en ejecución mediante `curl` o consulta las capturas de funcionamiento en [`docs/evidencias/`](docs/evidencias/).
 
 ## Endpoints de la API REST
 
@@ -100,7 +97,7 @@ Códigos de respuesta implementados: `200`, `201`, `204`, `400`, `404`, `405`, `
 | Repositorios (SOLID) | `src/repositories/` | Contratos segregados (`interfaces.py`), conexión transaccional `psycopg` (`db.py`), implementación SQL (`postgres.py`) y en memoria (`memoria.py`). |
 | Servicios | `src/services/gestion_academica.py` | Casos de uso académicos y reglas de evaluación desacoplados por inyección de dependencias. |
 | API REST manual | `src/api/` · [`main.py`](main.py) | Enrutador HTTP, serializers JSON, controladores y `ThreadingHTTPServer` con biblioteca estándar (`http.server`, `urllib.parse`, `json`). |
-| Pruebas | `tests/` | Suite `unittest` cubriendo DDL/CRUD PostgreSQL, POO/SOLID, persistencia y endpoints HTTP. |
+| Evidencias | [`docs/evidencias/`](docs/evidencias/) | Capturas en ejecución de Docker/PostgreSQL, endpoints HTTP, validaciones y persistencia tras reinicio. |
 
 ## Ejemplos rápidos de uso (`curl`)
 
@@ -127,8 +124,8 @@ curl http://127.0.0.1:8000/api/cursos/1/informe
 | [Historial de cambios](CHANGELOG.md) | Seguimiento de requerimientos funcionales/no funcionales y entregas del proyecto. |
 | [Evidencia: volumen Docker](docs/evidencias/01-docker-volumen-persistencia.png) | Volumen persistente `postgres_api_rest_data` activo en Docker Desktop. |
 | [Evidencia: tablas PostgreSQL](docs/evidencias/02-postgresql-tablas.png) | Las 7 tablas creadas y catálogo inicial de `modalidades` en PostgreSQL 16. |
-| [Evidencia: pruebas CRUD en BD](docs/evidencias/03-pruebas-crud-bd.png) | Contenedor `postgres_api_rest` saludable y 3/3 pruebas `unittest` aprobadas. |
-| [Evidencia: dominio POO/SOLID y servicios](docs/evidencias/04-pruebas-dominio-y-servicios.png) | Suite completa (`7/7` pruebas `unittest`) cubriendo POO, SOLID, LSP y persistencia en PostgreSQL 16. |
-| [Evidencia: pruebas API REST](docs/evidencias/05-pruebas-api-endpoints.png) | Suite integral (`10/10` pruebas `unittest`) incluyendo endpoints HTTP reales sobre PostgreSQL 16. |
-| [Evidencia: API REST en ejecución](docs/evidencias/06-api-rest-ejecucion.png) | Servidor `BaseHTTP/0.6 Python/3.12.10` respondiendo JSON en `/api/health` y `/api/modalidades`. |
+| [Evidencia: salud y modalidades](docs/evidencias/03-api-health-modalidades.png) | Respuesta HTTP `200` de `BaseHTTP/0.6 Python/3.12.10` en `/api/health` y `/api/modalidades`. |
+| [Evidencia: profesores y cursos](docs/evidencias/04-api-profesores-cursos.png) | Registro y consulta de profesor (`POST/GET /api/profesores`) y creación/asignación de curso (`POST /api/cursos`, `GET /api/profesores/{id}/cursos`). |
+| [Evidencia: aprendices e inscripciones](docs/evidencias/05-api-aprendices-inscripciones.png) | Registro/consulta de aprendiz, inscripción N:M (`POST /api/inscripciones`) y consulta `GET /api/aprendices/{id}/cursos`. |
+| [Evidencia: calificaciones, informes y validaciones](docs/evidencias/06-api-calificaciones-informes.png) | Cálculo de promedio/aprobación en `/api/inscripciones/{id}/calificaciones`, informe consolidado `/api/cursos/{id}/informe` y errores HTTP `400`/`409`. |
 | [Evidencia: persistencia tras reinicio](docs/evidencias/07-persistencia-reinicio.png) | Consulta `/api/cursos/43/informe` devolviendo datos conservados en `postgres_api_rest_data` tras recrear el contenedor. |
