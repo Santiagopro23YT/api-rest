@@ -119,6 +119,7 @@ curl http://127.0.0.1:8000/api/cursos/1/informe
 | Documento | Contenido |
 |---|---|
 | [Esquema relacional SQL](sql/schema.sql) | Definición en PostgreSQL 16 de las 7 tablas (`personas`, `profesores`, `aprendices`, `modalidades`, `cursos`, `inscripciones`, `calificaciones`), `UNIQUE`, `CHECK`, `FOREIGN KEY` e índices. |
+| [Diagrama MER](docs/evidencias/MER.png) | Modelo Entidad-Relación actualizado con las 7 entidades, claves (`PK`, `FK`, `UK`) y relaciones `1:1` / `1:N`. |
 | [Guía de flujo de trabajo](CONTRIBUTING.md) | Flujo de ramas (`<rama>` → `dev` → `qa` → `main`), trabajo individual con `git worktree`, issues, verificación local y Pull Requests. |
 | [Convenciones de commits](docs/COMMITS.md) | Formato Conventional Commits, alcances y reglas de autoría del repositorio. |
 | [Historial de cambios](CHANGELOG.md) | Seguimiento de requerimientos funcionales/no funcionales y entregas del proyecto. |
