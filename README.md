@@ -32,7 +32,7 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 |---|---|---|
 | **Fase 1: Análisis y diseño de BD** | Auditoría de `sistema-gestion-academica`, identificación de entidades (`Persona`, `Profesor`, `Aprendiz`, `Curso`, `Modalidad`, `Inscripcion`, `Calificacion`), MER, modelo relacional, diccionario de datos, normalización (1FN–3FN) y justificación del SGBD. | Documentado |
 | **Fase 2: BD relacional y capa de datos** | Script DDL SQL para PostgreSQL, creación de tablas y restricciones, pruebas CRUD en BD y repositorios persistentes en Python reemplazando `RepositorioMemoria`. | Completado (`sql/`, `src/domain/`, `src/repositories/`, `src/services/`) |
-| **Fase 3: API REST manual y pruebas** | Servidor HTTP/JSON en Python estándar, endpoints REST, códigos HTTP (`200`, `201`, `400`, `404`, `409`, `500`), pruebas automatizadas (`unittest`) y evidencias. | Planificado |
+| **Fase 3: API REST manual y pruebas** | Servidor HTTP/JSON en Python estándar, endpoints REST, códigos HTTP (`200`, `201`, `400`, `404`, `409`, `500`), pruebas automatizadas (`unittest`) y evidencias. | Completado (`src/api/`, `main.py`, `tests/test_api_endpoints.py`) |
 
 ## Tecnologías y restricciones técnicas
 
@@ -57,10 +57,39 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
    ```powershell
    docker compose up -d --wait
    ```
-4. Ejecuta las pruebas CRUD e integridad referencial (`unittest`):
+4. Ejecuta todas las pruebas (`unittest`) cubriendo esquema PostgreSQL, dominio POO/SOLID, persistencia y endpoints HTTP:
    ```powershell
    python -m unittest discover -s tests -v
    ```
+5. Inicia el servidor REST manual en Python (`http://127.0.0.1:8000`):
+   ```powershell
+   python main.py
+   ```
+
+## Endpoints de la API REST
+
+| Módulo | Métodos | Ruta | Descripción |
+|---|---|---|---|
+| Salud | `GET` | `/api/health` | Verifica disponibilidad del servidor HTTP y conexión a PostgreSQL |
+| Profesores | `GET`, `POST` | `/api/profesores` | Listar/buscar (`?documento=`, `?codigo=`) y registrar profesor |
+| Profesores | `GET`, `PUT`, `DELETE` | `/api/profesores/{id}` | Consultar, actualizar o eliminar profesor |
+| Profesores | `GET` | `/api/profesores/{id}/cursos` | Consultar cursos asignados a un profesor |
+| Aprendices | `GET`, `POST` | `/api/aprendices` | Listar/buscar (`?documento=`) y registrar aprendiz |
+| Aprendices | `GET`, `PUT`, `DELETE` | `/api/aprendices/{id}` | Consultar, actualizar o eliminar aprendiz |
+| Aprendices | `GET` | `/api/aprendices/{id}/cursos` | Consultar cursos en los que está inscrito |
+| Aprendices | `GET` | `/api/aprendices/{id}/rendimiento` | Informe de rendimiento académico del aprendiz |
+| Modalidades | `GET` | `/api/modalidades` | Listar modalidades disponibles |
+| Cursos | `GET`, `POST` | `/api/cursos` | Listar/buscar (`?codigo=`, `?modalidad=`, `?profesor=`) y crear curso |
+| Cursos | `GET`, `PUT`, `DELETE` | `/api/cursos/{id}` | Consultar, actualizar o eliminar curso |
+| Cursos | `GET` | `/api/cursos/{id}/aprendices` | Consultar aprendices inscritos en el curso |
+| Cursos | `GET` | `/api/cursos/{id}/informe` | Informe académico consolidado del curso |
+| Inscripciones | `GET`, `POST` | `/api/inscripciones` | Listar (`?aprendiz=`, `?curso=`, `?estado=`) e inscribir aprendiz |
+| Inscripciones | `GET`, `PATCH`, `DELETE` | `/api/inscripciones/{id}` | Consultar, actualizar estado (`Activa`, `Retirada`, `Finalizada`) o eliminar |
+| Inscripciones | `GET` | `/api/inscripciones/{id}/calificaciones` | Consultar notas, promedio (`>= 3` notas) y resultado |
+| Calificaciones | `GET`, `POST` | `/api/calificaciones` | Listar (`?inscripcion=`, `?profesor=`) y registrar nota (`0.0` a `5.0`) |
+| Calificaciones | `GET`, `PUT`, `PATCH`, `DELETE` | `/api/calificaciones/{id}` | Consultar, modificar o eliminar calificación |
+
+Códigos de respuesta implementados: `200`, `201`, `204`, `400`, `404`, `405`, `409` y `500`.
 
 ## Documentación del proyecto
 
@@ -74,3 +103,5 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 | [Evidencia: tablas PostgreSQL](docs/evidencias/02-postgresql-tablas.png) | Las 7 tablas creadas y catálogo inicial de `modalidades` en PostgreSQL 16. |
 | [Evidencia: pruebas CRUD en BD](docs/evidencias/03-pruebas-crud-bd.png) | Contenedor `postgres_api_rest` saludable y 3/3 pruebas `unittest` aprobadas. |
 | [Evidencia: dominio POO/SOLID y servicios](docs/evidencias/04-pruebas-dominio-y-servicios.png) | Suite completa (`7/7` pruebas `unittest`) cubriendo POO, SOLID, LSP y persistencia en PostgreSQL 16. |
+| [Evidencia: pruebas API REST](docs/evidencias/05-pruebas-api-endpoints.png) | Suite integral (`10/10` pruebas `unittest`) incluyendo endpoints HTTP reales sobre PostgreSQL 16. |
+| [Evidencia: API REST en ejecución](docs/evidencias/06-api-rest-ejecucion.png) | Servidor `BaseHTTP/0.6 Python/3.12.10` respondiendo JSON en `/api/health` y `/api/modalidades`. |
