@@ -91,6 +91,32 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 
 Códigos de respuesta implementados: `200`, `201`, `204`, `400`, `404`, `405`, `409` y `500`.
 
+## Arquitectura del proyecto
+
+| Capa | Ubicación | Responsabilidad |
+|---|---|---|
+| Esquema SQL | [`sql/schema.sql`](sql/schema.sql) | Tablas normalizadas en 3FN (`personas`, `profesores`, `aprendices`, `modalidades`, `cursos`, `inscripciones`, `calificaciones`), PK, FK, `UNIQUE`, `CHECK` e índices en PostgreSQL 16. |
+| Dominio (POO) | `src/domain/` | Entidades encapsuladas (`Persona` abstracta, `Profesor`, `Aprendiz`, `Modalidad`, `Curso`, `Inscripcion`, `Calificacion`) y excepciones de dominio. |
+| Repositorios (SOLID) | `src/repositories/` | Contratos segregados (`interfaces.py`), conexión transaccional `psycopg` (`db.py`), implementación SQL (`postgres.py`) y en memoria (`memoria.py`). |
+| Servicios | `src/services/gestion_academica.py` | Casos de uso académicos y reglas de evaluación desacoplados por inyección de dependencias. |
+| API REST manual | `src/api/` · [`main.py`](main.py) | Enrutador HTTP, serializers JSON, controladores y `ThreadingHTTPServer` con biblioteca estándar (`http.server`, `urllib.parse`, `json`). |
+| Pruebas | `tests/` | Suite `unittest` cubriendo DDL/CRUD PostgreSQL, POO/SOLID, persistencia y endpoints HTTP. |
+
+## Ejemplos rápidos de uso (`curl`)
+
+```bash
+# 1. Verificar salud del servidor y conexión PostgreSQL
+curl http://127.0.0.1:8000/api/health
+
+# 2. Registrar un profesor (datos ficticios)
+curl -X POST http://127.0.0.1:8000/api/profesores \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Carlos Mendoza","documento":"900100","edad":39,"profesion":"Ingeniero","codigo":"P-100","especialidad":"PostgreSQL"}'
+
+# 3. Consultar informe consolidado de un curso
+curl http://127.0.0.1:8000/api/cursos/1/informe
+```
+
 ## Documentación del proyecto
 
 | Documento | Contenido |
@@ -105,3 +131,4 @@ Códigos de respuesta implementados: `200`, `201`, `204`, `400`, `404`, `405`, `
 | [Evidencia: dominio POO/SOLID y servicios](docs/evidencias/04-pruebas-dominio-y-servicios.png) | Suite completa (`7/7` pruebas `unittest`) cubriendo POO, SOLID, LSP y persistencia en PostgreSQL 16. |
 | [Evidencia: pruebas API REST](docs/evidencias/05-pruebas-api-endpoints.png) | Suite integral (`10/10` pruebas `unittest`) incluyendo endpoints HTTP reales sobre PostgreSQL 16. |
 | [Evidencia: API REST en ejecución](docs/evidencias/06-api-rest-ejecucion.png) | Servidor `BaseHTTP/0.6 Python/3.12.10` respondiendo JSON en `/api/health` y `/api/modalidades`. |
+| [Evidencia: persistencia tras reinicio](docs/evidencias/07-persistencia-reinicio.png) | Consulta `/api/cursos/43/informe` devolviendo datos conservados en `postgres_api_rest_data` tras recrear el contenedor. |
