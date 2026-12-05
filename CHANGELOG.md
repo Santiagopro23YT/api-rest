@@ -19,9 +19,17 @@ Registro de avances del repositorio `api-rest`, agrupados por la integración (P
 | **RNF5** | Evidencias visuales de ejecución y validación en `docs/evidencias/` | Completado (7 capturas en pantalla completa) |
 | **RNF6** | Control de versiones Git/GitHub (`<rama>` → `dev` → `qa` → `main`), Conventional Commits y guías del proyecto | Configurado |
 
+## [1.0.5] — Simplificación y renombre del documento de sustentaciones
+
+### Simplificación de `docs/evidencias/sustentaciones.md` (`docs/simplificar-sustentaciones`)
+- Renombre de `docs/evidencias/sustentacion-diseno-bd.md` a `docs/evidencias/sustentaciones.md`.
+- Simplificación de todo el contenido en cinco secciones claras y concisas de un único párrafo cada una.
+- Actualización de `README.md` y `CHANGELOG.md` con la nueva ruta del documento.
+
 ## [1.0.4] — Incorporación del diagrama MER en `docs/evidencias/`
 
-### Diagrama MER (`docs/agregar-mer-evidencias`)
+### Diagrama MER ([#25](https://github.com/Santiagopro23YT/api-rest/pull/25), [#26](https://github.com/Santiagopro23YT/api-rest/pull/26), [#27](https://github.com/Santiagopro23YT/api-rest/pull/27))
+- [`aee03f1`](https://github.com/Santiagopro23YT/api-rest/commit/aee03f1) docs(evidencias): agregar diagrama mer en evidencias
 - Incorporación de `docs/evidencias/MER.png` alineado con las 7 tablas, claves (`PK`, `FK`, `UK`) y cardinalidades (`1:1`, `1:N`) definidas en `sql/schema.sql`.
 - Actualización de `README.md` y `CHANGELOG.md` para referenciar el diagrama en la documentación del proyecto.
 
