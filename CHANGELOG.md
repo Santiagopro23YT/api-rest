@@ -16,15 +16,19 @@ Registro de avances del repositorio `api-rest`, agrupados por la integración (P
 | **RNF2** | Aplicación de los 4 pilares de POO y 5 principios SOLID | Implementado en `src/` |
 | **RNF3** | Persistencia permanente en PostgreSQL 16 (Docker Compose o instancia local) | Implementado (`docker-compose.yml`, `psycopg`) |
 | **RNF4** | API REST manual en Python (`http.server` + `json` + `psycopg`, sin frameworks automáticos) | Implementado en `src/api/` y `main.py` |
-| **RNF5** | Pruebas automatizadas (`unittest`) y evidencias en `docs/evidencias/` | Completado (`10/10` pruebas y 6 capturas) |
+| **RNF5** | Pruebas automatizadas (`unittest`) y evidencias en `docs/evidencias/` | Completado (`10/10` pruebas y 7 capturas) |
 | **RNF6** | Control de versiones Git/GitHub (`<rama>` → `dev` → `qa` → `main`), Conventional Commits y guías del proyecto | Configurado |
+
+## [1.0.1] — Consolidación documental y evidencia de persistencia
+
+### Documentación final y verificación de volumen (`docs/cierre-y-evidencias`)
+- Incorporación de tabla de arquitectura por capas y ejemplos `curl` en `README.md`.
+- Verificación de persistencia permanente en el volumen `postgres_api_rest_data` tras recrear el contenedor `postgres_api_rest` y reiniciar `main.py`, documentada en `docs/evidencias/07-persistencia-reinicio.png`.
 
 ## [1.0.0] — API REST manual en Python + PostgreSQL 16
 
-### Capa HTTP REST manual y pruebas integrales (`feat/api-rest-manual`)
-- Implementación de `src/api/router.py`, `src/api/serializers.py`, `src/api/handlers.py`, `src/api/server.py` y `main.py` con biblioteca estándar (`http.server`, `urllib.parse`, `json`), sin frameworks automáticos de API REST.
-- Exposición completa de endpoints para `/api/health`, profesores, aprendices, modalidades, cursos, inscripciones, calificaciones e informes académicos con códigos `200`, `201`, `204`, `400`, `404`, `405`, `409` y `500`.
-- Pruebas de integración HTTP sobre PostgreSQL 16 en `tests/test_api_endpoints.py` (`10/10` pruebas aprobadas) y evidencias en `docs/evidencias/05-pruebas-api-endpoints.png` y `docs/evidencias/06-api-rest-ejecucion.png`.
+### Capa HTTP REST manual y pruebas integrales ([#13](https://github.com/Santiagopro23YT/api-rest/pull/13), [#14](https://github.com/Santiagopro23YT/api-rest/pull/14), [#15](https://github.com/Santiagopro23YT/api-rest/pull/15))
+- [`3792421`](https://github.com/Santiagopro23YT/api-rest/commit/3792421) feat(api): implementar servidor http manual y endpoints rest — **RF1–RF6, RNF2, RNF4, RNF5**
 
 ## [0.3.0] — Migración de dominio POO/SOLID, repositorios PostgreSQL y servicios
 
