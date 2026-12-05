@@ -12,16 +12,23 @@ Registro de avances del repositorio `api-rest`, agrupados por la integración (P
 | **RF4** | Gestión de inscripciones (relación N:M, estados y unicidad) | Implementado (dominio, BD y API REST) |
 | **RF5** | Registro, modificación y consulta de calificaciones (`0.0` a `5.0`) | Implementado (dominio, BD y API REST) |
 | **RF6** | Rendimiento académico (mínimo 3 notas, promedio, aprobación ≥ `3.0` e informes) | Implementado (dominio, BD y API REST) |
-| **RNF1** | Diseño relacional en PostgreSQL 16 (7 entidades mínimas, `1:1`, `1:N`, `N:M`, 1FN–3FN) | Implementado en `sql/schema.sql` |
+| **RNF1** | Diseño relacional en PostgreSQL 16 (7 entidades mínimas, `1:1`, `1:N`, `N:M`, 1FN–3FN) | Implementado en `sql/schema.sql` y sustentado en `docs/evidencias/` |
 | **RNF2** | Aplicación de los 4 pilares de POO y 5 principios SOLID | Implementado en `src/` |
 | **RNF3** | Persistencia permanente en PostgreSQL 16 (Docker Compose o instancia local) | Implementado (`docker-compose.yml`, `psycopg`) |
 | **RNF4** | API REST manual en Python (`http.server` + `json` + `psycopg`, sin frameworks automáticos) | Implementado en `src/api/` y `main.py` |
 | **RNF5** | Evidencias visuales de ejecución y validación en `docs/evidencias/` | Completado (7 capturas en pantalla completa) |
 | **RNF6** | Control de versiones Git/GitHub (`<rama>` → `dev` → `qa` → `main`), Conventional Commits y guías del proyecto | Configurado |
 
+## [1.0.3] — Sustentación documental de análisis y diseño de base de datos
+
+### Documento de sustentación en `docs/evidencias/` (`docs/sustentacion-fase1`)
+- Creación de `docs/evidencias/sustentacion-diseno-bd.md` en lenguaje sencillo con el análisis del sistema de consola, definición de las 7 entidades y relaciones (`1:1`, `1:N`, `N:M`), modelo relacional y diccionario de datos completo, normalización (1FN–3FN) y justificación técnica (PostgreSQL 16, POO, SOLID y API REST manual).
+- Actualización de `README.md` y `CHANGELOG.md` para enlazar el documento de sustentación.
+
 ## [1.0.2] — Sustitución de carpeta `tests` por evidencias en ejecución
 
-### Evidencias en ejecución (`docs/reemplazar-tests-por-evidencias`)
+### Evidencias en ejecución ([#19](https://github.com/Santiagopro23YT/api-rest/pull/19), [#20](https://github.com/Santiagopro23YT/api-rest/pull/20), [#21](https://github.com/Santiagopro23YT/api-rest/pull/21))
+- [`011fac7`](https://github.com/Santiagopro23YT/api-rest/commit/011fac7) docs(evidencias): reemplazar pruebas por capturas en ejecucion — **RNF5**
 - Eliminación de la carpeta `tests/` y de las capturas anteriores de `unittest`.
 - Incorporación de capturas en ejecución real de la API REST sobre PostgreSQL 16 en `docs/evidencias/` (`03-api-health-modalidades.png`, `04-api-profesores-cursos.png`, `05-api-aprendices-inscripciones.png`, `06-api-calificaciones-informes.png`).
 - Actualización de `README.md`, `CONTRIBUTING.md`, `docs/COMMITS.md` y `CHANGELOG.md` para reflejar la verificación por evidencias en ejecución.
