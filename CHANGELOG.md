@@ -19,9 +19,16 @@ Registro de avances del repositorio `api-rest`, agrupados por la integración (P
 | **RNF5** | Evidencias visuales de ejecución y validación en `docs/evidencias/` | Completado (7 capturas en pantalla completa) |
 | **RNF6** | Control de versiones Git/GitHub (`<rama>` → `dev` → `qa` → `main`), Conventional Commits y guías del proyecto | Configurado |
 
+## [1.0.4] — Incorporación del diagrama MER en `docs/evidencias/`
+
+### Diagrama MER (`docs/agregar-mer-evidencias`)
+- Incorporación de `docs/evidencias/MER.png` alineado con las 7 tablas, claves (`PK`, `FK`, `UK`) y cardinalidades (`1:1`, `1:N`) definidas en `sql/schema.sql`.
+- Actualización de `README.md` y `CHANGELOG.md` para referenciar el diagrama en la documentación del proyecto.
+
 ## [1.0.3] — Sustentación documental de análisis y diseño de base de datos
 
-### Documento de sustentación en `docs/evidencias/` (`docs/sustentacion-fase1`)
+### Documento de sustentación en `docs/evidencias/` ([#22](https://github.com/Santiagopro23YT/api-rest/pull/22), [#23](https://github.com/Santiagopro23YT/api-rest/pull/23), [#24](https://github.com/Santiagopro23YT/api-rest/pull/24))
+- [`948c75a`](https://github.com/Santiagopro23YT/api-rest/commit/948c75a) docs(evidencias): agregar sustentacion de diseno bd y analisis — **RNF1**
 - Creación de `docs/evidencias/sustentacion-diseno-bd.md` en lenguaje sencillo con el análisis del sistema de consola, definición de las 7 entidades y relaciones (`1:1`, `1:N`, `N:M`), modelo relacional y diccionario de datos completo, normalización (1FN–3FN) y justificación técnica (PostgreSQL 16, POO, SOLID y API REST manual).
 - Actualización de `README.md` y `CHANGELOG.md` para enlazar el documento de sustentación.
 
