@@ -16,14 +16,20 @@ Registro de avances del repositorio `api-rest`, agrupados por la integración (P
 | **RNF2** | Aplicación de los 4 pilares de POO y 5 principios SOLID | Implementado en `src/` |
 | **RNF3** | Persistencia permanente en PostgreSQL 16 (Docker Compose o instancia local) | Implementado (`docker-compose.yml`, `psycopg`) |
 | **RNF4** | API REST manual en Python (`http.server` + `json` + `psycopg`, sin frameworks automáticos) | Implementado en `src/api/` y `main.py` |
-| **RNF5** | Pruebas automatizadas (`unittest`) y evidencias en `docs/evidencias/` | Completado (`10/10` pruebas y 7 capturas) |
+| **RNF5** | Evidencias visuales de ejecución y validación en `docs/evidencias/` | Completado (7 capturas en pantalla completa) |
 | **RNF6** | Control de versiones Git/GitHub (`<rama>` → `dev` → `qa` → `main`), Conventional Commits y guías del proyecto | Configurado |
+
+## [1.0.2] — Sustitución de carpeta `tests` por evidencias en ejecución
+
+### Evidencias en ejecución (`docs/reemplazar-tests-por-evidencias`)
+- Eliminación de la carpeta `tests/` y de las capturas anteriores de `unittest`.
+- Incorporación de capturas en ejecución real de la API REST sobre PostgreSQL 16 en `docs/evidencias/` (`03-api-health-modalidades.png`, `04-api-profesores-cursos.png`, `05-api-aprendices-inscripciones.png`, `06-api-calificaciones-informes.png`).
+- Actualización de `README.md`, `CONTRIBUTING.md`, `docs/COMMITS.md` y `CHANGELOG.md` para reflejar la verificación por evidencias en ejecución.
 
 ## [1.0.1] — Consolidación documental y evidencia de persistencia
 
-### Documentación final y verificación de volumen (`docs/cierre-y-evidencias`)
-- Incorporación de tabla de arquitectura por capas y ejemplos `curl` en `README.md`.
-- Verificación de persistencia permanente en el volumen `postgres_api_rest_data` tras recrear el contenedor `postgres_api_rest` y reiniciar `main.py`, documentada en `docs/evidencias/07-persistencia-reinicio.png`.
+### Documentación final y verificación de volumen ([#16](https://github.com/Santiagopro23YT/api-rest/pull/16), [#17](https://github.com/Santiagopro23YT/api-rest/pull/17), [#18](https://github.com/Santiagopro23YT/api-rest/pull/18))
+- [`28758ba`](https://github.com/Santiagopro23YT/api-rest/commit/28758ba) docs(cierre): documentar arquitectura, ejemplos y evidencia de persistencia — **RNF5**
 
 ## [1.0.0] — API REST manual en Python + PostgreSQL 16
 
