@@ -7,7 +7,7 @@ tipo(alcance): descripción breve
 tipo: descripción breve
 ```
 
-El alcance es opcional. Úsalo cuando identifique con claridad el módulo o la capa afectada (`docs`, `sql`, `domain`, `repositories`, `services`, `api`, `http`, `profesores`, `aprendices`, `cursos`, `inscripciones`, `calificaciones`, `rendimiento`, `tests`, `docker`, `config`).
+El alcance es opcional. Úsalo cuando identifique con claridad el módulo o la capa afectada (`docs`, `sql`, `domain`, `repositories`, `services`, `api`, `http`, `profesores`, `aprendices`, `cursos`, `inscripciones`, `calificaciones`, `rendimiento`, `evidencias`, `docker`, `config`).
 Procura que el encabezado tenga hasta 72 caracteres y evita cerrarlo con un punto.
 
 | Tipo | Uso |
@@ -16,7 +16,6 @@ Procura que el encabezado tenga hasta 72 caracteres y evita cerrarlo con un punt
 | `fix` | Corregir un error. |
 | `docs` | Crear o actualizar documentación (análisis, MER, modelo relacional, diccionario, evidencias). |
 | `refactor` | Reorganizar el código preservando su comportamiento (POO / SOLID). |
-| `test` | Añadir o modificar pruebas unitarias o de integración (`unittest`). |
 | `build` | Configurar dependencias, `docker-compose.yml`, `.env.example` o entorno. |
 | `chore` | Realizar tareas de mantenimiento general. |
 
