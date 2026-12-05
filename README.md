@@ -123,7 +123,7 @@ curl http://127.0.0.1:8000/api/cursos/1/informe
 | [Guía de flujo de trabajo](CONTRIBUTING.md) | Flujo de ramas (`<rama>` → `dev` → `qa` → `main`), trabajo individual con `git worktree`, issues, verificación local y Pull Requests. |
 | [Convenciones de commits](docs/COMMITS.md) | Formato Conventional Commits, alcances y reglas de autoría del repositorio. |
 | [Historial de cambios](CHANGELOG.md) | Seguimiento de requerimientos funcionales/no funcionales y entregas del proyecto. |
-| [Sustentación de análisis y diseño de BD](docs/evidencias/sustentacion-diseno-bd.md) | Respuestas en lenguaje sencillo sobre análisis del sistema original, entidades, modelo relacional, diccionario de datos, normalización (1FN–3FN) y justificación tecnológica. |
+| [Sustentaciones](docs/evidencias/sustentaciones.md) | Resumen claro y conciso sobre análisis del sistema inicial, entidades y relaciones, modelo relacional, normalización (1FN–3FN) y arquitectura elegida. |
 | [Evidencia: volumen Docker](docs/evidencias/01-docker-volumen-persistencia.png) | Volumen persistente `postgres_api_rest_data` activo en Docker Desktop. |
 | [Evidencia: tablas PostgreSQL](docs/evidencias/02-postgresql-tablas.png) | Las 7 tablas creadas y catálogo inicial de `modalidades` en PostgreSQL 16. |
 | [Evidencia: salud y modalidades](docs/evidencias/03-api-health-modalidades.png) | Respuesta HTTP `200` de `BaseHTTP/0.6 Python/3.12.10` en `/api/health` y `/api/modalidades`. |
