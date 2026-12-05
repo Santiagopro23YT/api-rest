@@ -31,7 +31,7 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 | Fase | Alcance | Estado |
 |---|---|---|
 | **Fase 1: Análisis y diseño de BD** | Auditoría de `sistema-gestion-academica`, identificación de entidades (`Persona`, `Profesor`, `Aprendiz`, `Curso`, `Modalidad`, `Inscripcion`, `Calificacion`), MER, modelo relacional, diccionario de datos, normalización (1FN–3FN) y justificación del SGBD. | Documentado |
-| **Fase 2: BD relacional y capa de datos** | Script DDL SQL para PostgreSQL, creación de tablas y restricciones, pruebas CRUD en BD y repositorios persistentes en Python reemplazando `RepositorioMemoria`. | En progreso (esquema SQL y pruebas CRUD en BD completados) |
+| **Fase 2: BD relacional y capa de datos** | Script DDL SQL para PostgreSQL, creación de tablas y restricciones, pruebas CRUD en BD y repositorios persistentes en Python reemplazando `RepositorioMemoria`. | Completado (`sql/`, `src/domain/`, `src/repositories/`, `src/services/`) |
 | **Fase 3: API REST manual y pruebas** | Servidor HTTP/JSON en Python estándar, endpoints REST, códigos HTTP (`200`, `201`, `400`, `404`, `409`, `500`), pruebas automatizadas (`unittest`) y evidencias. | Planificado |
 
 ## Tecnologías y restricciones técnicas
@@ -73,3 +73,4 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 | [Evidencia: volumen Docker](docs/evidencias/01-docker-volumen-persistencia.png) | Volumen persistente `postgres_api_rest_data` activo en Docker Desktop. |
 | [Evidencia: tablas PostgreSQL](docs/evidencias/02-postgresql-tablas.png) | Las 7 tablas creadas y catálogo inicial de `modalidades` en PostgreSQL 16. |
 | [Evidencia: pruebas CRUD en BD](docs/evidencias/03-pruebas-crud-bd.png) | Contenedor `postgres_api_rest` saludable y 3/3 pruebas `unittest` aprobadas. |
+| [Evidencia: dominio POO/SOLID y servicios](docs/evidencias/04-pruebas-dominio-y-servicios.png) | Suite completa (`7/7` pruebas `unittest`) cubriendo POO, SOLID, LSP y persistencia en PostgreSQL 16. |
