@@ -31,7 +31,7 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 | Fase | Alcance | Estado |
 |---|---|---|
 | **Fase 1: Análisis y diseño de BD** | Auditoría de `sistema-gestion-academica`, identificación de entidades (`Persona`, `Profesor`, `Aprendiz`, `Curso`, `Modalidad`, `Inscripcion`, `Calificacion`), MER, modelo relacional, diccionario de datos, normalización (1FN–3FN) y justificación del SGBD. | Documentado |
-| **Fase 2: BD relacional y capa de datos** | Script DDL SQL para PostgreSQL, creación de tablas y restricciones, pruebas CRUD en BD y repositorios persistentes en Python reemplazando `RepositorioMemoria`. | Planificado |
+| **Fase 2: BD relacional y capa de datos** | Script DDL SQL para PostgreSQL, creación de tablas y restricciones, pruebas CRUD en BD y repositorios persistentes en Python reemplazando `RepositorioMemoria`. | En progreso (esquema SQL y pruebas CRUD en BD completados) |
 | **Fase 3: API REST manual y pruebas** | Servidor HTTP/JSON en Python estándar, endpoints REST, códigos HTTP (`200`, `201`, `400`, `404`, `409`, `500`), pruebas automatizadas (`unittest`) y evidencias. | Planificado |
 
 ## Tecnologías y restricciones técnicas
@@ -41,11 +41,35 @@ El objetivo de este proyecto es transformar progresivamente esa solución en un 
 - **API REST:** Implementación manual con biblioteca estándar de Python (`http.server`, `urllib.parse`, `json`), sin frameworks que automaticen rutas, serialización o CRUD.
 - **Control de versiones:** Git y GitHub con flujo por ramas (`dev`, `qa`, `main`) y desarrollo individual por `@Santiagopro23YT`.
 
+## Ejecución de PostgreSQL 16 y pruebas de base de datos
+
+1. Crea y activa el entorno virtual en la raíz del proyecto e instala dependencias (`psycopg[binary]` y `python-dotenv`, sin frameworks web):
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+2. Copia `.env.example` a `.env`:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+3. Levanta PostgreSQL 16 con volumen persistente (`postgres_api_rest_data`) e inicialización automática de `sql/schema.sql`:
+   ```powershell
+   docker compose up -d --wait
+   ```
+4. Ejecuta las pruebas CRUD e integridad referencial (`unittest`):
+   ```powershell
+   python -m unittest discover -s tests -v
+   ```
+
 ## Documentación del proyecto
 
 | Documento | Contenido |
 |---|---|
+| [Esquema relacional SQL](sql/schema.sql) | Definición en PostgreSQL 16 de las 7 tablas (`personas`, `profesores`, `aprendices`, `modalidades`, `cursos`, `inscripciones`, `calificaciones`), `UNIQUE`, `CHECK`, `FOREIGN KEY` e índices. |
 | [Guía de flujo de trabajo](CONTRIBUTING.md) | Flujo de ramas (`<rama>` → `dev` → `qa` → `main`), trabajo individual con `git worktree`, issues, verificación local y Pull Requests. |
 | [Convenciones de commits](docs/COMMITS.md) | Formato Conventional Commits, alcances y reglas de autoría del repositorio. |
 | [Historial de cambios](CHANGELOG.md) | Seguimiento de requerimientos funcionales/no funcionales y entregas del proyecto. |
-| [Evidencias de ejecución](docs/evidencias/) | Capturas de pruebas de base de datos, persistencia, endpoints y respuestas JSON. |
+| [Evidencia: volumen Docker](docs/evidencias/01-docker-volumen-persistencia.png) | Volumen persistente `postgres_api_rest_data` activo en Docker Desktop. |
+| [Evidencia: tablas PostgreSQL](docs/evidencias/02-postgresql-tablas.png) | Las 7 tablas creadas y catálogo inicial de `modalidades` en PostgreSQL 16. |
+| [Evidencia: pruebas CRUD en BD](docs/evidencias/03-pruebas-crud-bd.png) | Contenedor `postgres_api_rest` saludable y 3/3 pruebas `unittest` aprobadas. |
